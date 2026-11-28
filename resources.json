@@ -1300,7 +1300,7 @@
         "supplies",
         "id"
       ],
-      "desc": "Shelter plus employment navigation plus mail receipt services. Declaration of Homelessness forms for free DMV ID.",
+      "desc": "Shelter plus employment navigation plus mail receipt services. Determination of Homelessness forms for a free DMV ID.",
       "detail": "Showers and laundry Mon-Fri 9am-noon (last shower 11:30, last laundry 11:00). Free haircuts Wed-Fri noon-2pm. Clothing closet Mon, Wed, Fri 1:30-2:30pm. Lockers daily. Staff can sign the form for a free Oregon ID.",
       "addr": "650 NW Irving St, Portland, OR 97209",
       "geo": [
@@ -1380,30 +1380,32 @@
     },
     {
       "name": "CityTeam Portland",
-      "sub": "Rehab + 100-Bed Shelter",
+      "sub": "Rehab + 80-bed sober shelter",
       "cat": [
         "shelter",
         "food",
         "hygiene"
       ],
-      "desc": "Rehabilitation, shelter, food. Women's showers Mon/Wed/Fri 1-3pm. 100-bed overnight shelter 9pm-6:30am nightly. Pets welcome (leashed or crated).",
+      "desc": "Rehabilitation, shelter, food. Women's showers Mon/Wed/Fri 1-3pm. City-funded recovery shelter: 80 beds, 7pm-7am nightly, for adults who arrive sober.",
       "addr": "526 SE Grand Ave, Portland, OR",
       "geo": [
         45.51915,
         -122.66065
       ],
       "hours": {
-        "mon": "21:00-06:30",
-        "tue": "21:00-06:30",
-        "wed": "21:00-06:30",
-        "thu": "21:00-06:30",
-        "fri": "21:00-06:30",
-        "sat": "21:00-06:30",
-        "sun": "21:00-06:30"
+        "mon": "19:00-07:00",
+        "tue": "19:00-07:00",
+        "wed": "19:00-07:00",
+        "thu": "19:00-07:00",
+        "fri": "19:00-07:00",
+        "sat": "19:00-07:00",
+        "sun": "19:00-07:00"
       },
-      "hoursText": "Overnight shelter 9pm-6:30am. Women's showers M/W/F 1-3pm.",
+      "hoursText": "Overnight shelter 7pm-7am. Women's showers M/W/F 1-3pm.",
       "url": "cityteam.org/get-help/portland",
-      "noId": true
+      "noId": true,
+      "detail": "Your bed from last night is held for tonight; new people get the beds that are left. Don't line up more than 30 minutes early. The City says adult men and women; CityTeam's own page says men. Call to check.",
+      "phone": "5032319334"
     },
     {
       "name": "NW Pilot Project",
@@ -1470,7 +1472,16 @@
       "hoursText": "Nightly 9pm-7am. New people get leftover beds.",
       "phone": "5032804766",
       "url": "portland.gov/shelter-services/overnight-emergency-shelters/se-grand-recovery-636-se-grand-ave",
-      "noId": false
+      "noId": false,
+      "hours": {
+        "mon": "21:00-07:00",
+        "tue": "21:00-07:00",
+        "wed": "21:00-07:00",
+        "thu": "21:00-07:00",
+        "fri": "21:00-07:00",
+        "sat": "21:00-07:00",
+        "sun": "21:00-07:00"
+      }
     },
     {
       "name": "City of Portland Shelter Services",
@@ -1479,17 +1490,8 @@
         "shelter"
       ],
       "desc": "The City runs overnight shelters and 24/7 pod and tiny-home villages. A live map shows which overnight shelters have beds tonight.",
-      "detail": "Check the shelter availability map on portland.gov/shelter-services. Pod and tiny-home villages only take referrals from outreach workers: call 311 to ask for one. The City is closing and combining some shelters because of budget cuts, and a City workers’ strike that began Nov 9 may slow 311.",
-      "hours": {
-        "mon": "07:00-20:00",
-        "tue": "07:00-20:00",
-        "wed": "07:00-20:00",
-        "thu": "07:00-20:00",
-        "fri": "07:00-20:00",
-        "sat": "07:00-20:00",
-        "sun": "07:00-20:00"
-      },
-      "hoursText": "Call 311 (or 503-823-4000), 7am-8pm daily",
+      "detail": "Check the shelter availability map, updated daily, at portland.gov/shelter-services/overnight-emergency-shelters. Pod and tiny-home villages, and the City's family shelter, take referrals only: call 311 to ask. The City has closed and combined some shelters because of budget cuts. A City workers' strike that began Nov 9 is still going; the City says critical services continue.",
+      "hoursText": "Call 311 (or 503-823-4000).",
       "phone": "5038234000",
       "url": "portland.gov/shelter-services",
       "noId": true
@@ -1502,7 +1504,7 @@
         "recovery"
       ],
       "desc": "A large 24/7 shelter for men, women, and families, with up to 30 days of emergency shelter and a longer reentry program.",
-      "detail": "By referral. Call the center to ask about open beds and how to get a referral. You must commit to sobriety. The mobile clinic visits here; see its card for dates.",
+      "detail": "By referral. Call the center to ask about open beds and how to get a referral. No alcohol or drugs on site. The mobile clinic visits here; see its card for dates.",
       "addr": "14355 N Bybee Lake Ct, Portland, OR 97203",
       "geo": [
         45.62957,
@@ -1520,10 +1522,10 @@
         "shelter"
       ],
       "desc": "Extra overnight shelters the County opens on top of year-round beds when the weather is dangerous.",
-      "detail": "Check multco.us/care-when-its-cold, or call 211, to find out if they are open tonight. 211 may stay open longer during weather emergencies. Libraries and the Behavioral Health Resource Center are warm daytime spaces.",
+      "detail": "Check multco.us/programs/care-when-its-cold, or call 211, to find out if they are open tonight. 211 may stay open longer during weather emergencies. Libraries and the Behavioral Health Resource Center are warm daytime spaces.",
       "hoursText": "Only during weather emergencies. Check daily in cold weather.",
       "phone": "211",
-      "url": "multco.us/care-when-its-cold",
+      "url": "multco.us/programs/care-when-its-cold",
       "noId": true
     },
     {
@@ -1602,7 +1604,7 @@
         "sun": "21:00-05:00"
       },
       "hoursText": "Open nightly 8:45pm-8:45am. Walk in 9pm-5am.",
-      "phone": "5034323986",
+      "phone": "5033807200",
       "url": "janusyouth.org/homeless-youth",
       "noId": true
     },

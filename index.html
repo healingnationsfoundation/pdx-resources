@@ -436,6 +436,7 @@ html.big body { zoom: 1.2; }
 .g-note { margin: 14px 0 0; }
 .g-src { font-size: 13px; color: var(--fg2); margin: 14px 0 0; line-height: 1.5; }
 .g-src a { color: var(--accent); }
+.ga-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; }
 .guide-link { width: 100%; justify-content: flex-start; margin: 0 0 10px; min-height: 52px; font-size: 15px; }
 .guide-link .ic { color: var(--accent); }
 .soon-row > .ic.chev { width: 18px; height: 18px; color: var(--fg2); transform: rotate(180deg); }
@@ -1109,7 +1110,11 @@ function openGuide(id) {
 // One button per action: call, open a website, or open a place in this guide.
 function guideAction(a) {
   if (a.tel) return `<a class="card-btn btn-call" href="tel:${esc(a.tel.replace(/[^0-9+]/g, ''))}">${icon('phone')}${esc(a.label)}</a>`;
-  if (a.place) return `<a class="card-btn btn-web" href="#place=${esc(slug(a.place))}" data-place="${esc(slug(a.place))}">${icon('pin')}${esc(a.label)}</a>`;
+  if (a.place) {
+    // Live status from the listing, so people can see which place is open right now.
+    const r = ALL().find(x => slug(x.name) === slug(a.place)), b = r && statusBadge(r, new Date());
+    return `<a class="card-btn btn-web" href="#place=${esc(slug(a.place))}" data-place="${esc(slug(a.place))}">${icon('pin')}<span class="ga-txt"><span>${esc(a.label)}</span>${b ? `<span class="tag ${b.cls}">${esc(b.text)}</span>` : ''}</span></a>`;
+  }
   if (a.url) return `<a class="card-btn btn-web" href="https://${esc(a.url)}" target="_blank" rel="noopener">${icon('globe')}${esc(a.label)}</a>`;
   return '';
 }
@@ -1410,6 +1415,7 @@ setInterval(() => {
   if (!RESOURCES.length) return;
   renderHome(); renderWeather();
   if (view === 'list' && !document.querySelector('.more[open]')) renderCards();
+  if (view === 'guide') renderGuide();
 }, 60000);
 
 document.getElementById('report-general').href = reportUrl(null);

@@ -2,6 +2,146 @@
   "about": "Step-by-step guides shown in the Portland Resource Guide. Page-only (not part of the resources.json contract). Every fact is from an official source listed in each guide; re-check them when you edit.",
   "guides": [
     {
+      "id": "shelter",
+      "title": "Find a bed tonight",
+      "chip": "Bed tonight",
+      "sub": "Walk-in shelters, sober beds, families and cold nights",
+      "link": "How to find a bed tonight, step by step",
+      "icon": "bed",
+      "cat": "shelter",
+      "match": "\\bbeds?\\b|sleep|tonight|tonite|\\bnite\\b|overnight",
+      "intro": "Most overnight beds are first come, first served. Go early, and know a second place to try. Each button below shows if the place is open now.",
+      "steps": [
+        {
+          "title": "Pick a walk-in shelter",
+          "text": "No referral needed. Doors and line-up times matter: come late and the beds may be gone.",
+          "items": [
+            "Adults: Agape Village, SW 13th Ave or SE Powell. Doors 9pm to 11pm; don't come before 8:30pm. Pets OK on a leash or in a crate.",
+            "Women: Salvation Army Burnside, 30 SW 2nd Ave, 8pm to 8am.",
+            "Women and men: Salvation Army Moore Street, 5325 N Williams Ave, 8pm to 6am.",
+            "Men: Portland Rescue Mission, 111 W Burnside. Drop-in help 24/7 for anyone.",
+            "Ages 16 to 24: Porch Light, 1635 SW Alder. Walk in 9pm to 5am."
+          ],
+          "actions": [
+            {
+              "label": "Agape, SW 13th",
+              "place": "Agape Village Shelter at St. Stephen's"
+            },
+            {
+              "label": "Agape, SE Powell",
+              "place": "Agape Village Shelter at Central Nazarene"
+            },
+            {
+              "label": "Salvation Army",
+              "place": "Salvation Army Portland"
+            },
+            {
+              "label": "Rescue Mission",
+              "place": "Portland Rescue Mission"
+            },
+            {
+              "label": "Porch Light (16-24)",
+              "place": "Porch Light Youth Shelter"
+            }
+          ]
+        },
+        {
+          "title": "Want a sober bed?",
+          "text": "Two City-funded shelters are for adults who arrive sober. Your bed is held the next night; new people get the beds that are left. Don't line up more than 30 minutes early.",
+          "items": [
+            "SE Grand Recovery, 636 SE Grand Ave: 9pm to 7am.",
+            "CityTeam, 526 SE Grand Ave: 7pm to 7am."
+          ],
+          "actions": [
+            {
+              "label": "SE Grand Recovery",
+              "place": "SE Grand Recovery Shelter"
+            },
+            {
+              "label": "CityTeam",
+              "place": "CityTeam Portland"
+            }
+          ]
+        },
+        {
+          "title": "See which City shelters have beds",
+          "text": "The City posts a map of open beds, checked every day. Or call 311 and ask.",
+          "actions": [
+            {
+              "label": "Beds map",
+              "url": "www.portland.gov/shelter-services/overnight-emergency-shelters"
+            },
+            {
+              "label": "Call 311",
+              "tel": "311"
+            }
+          ]
+        },
+        {
+          "title": "Families: call 2-1-1",
+          "text": "Families are screened for shelter through 211. Leave your name and a number; a specialist calls back, within 72 hours.",
+          "items": [
+            "211 won't dial? Call 866-698-6155.",
+            "Text your zip code to 898211 (Mon-Fri 9am-5pm)."
+          ],
+          "actions": [
+            {
+              "label": "Call 211",
+              "tel": "211"
+            },
+            {
+              "label": "866-698-6155",
+              "tel": "8666986155"
+            }
+          ]
+        },
+        {
+          "title": "Freezing or very hot?",
+          "text": "The County opens extra shelters only in dangerous weather. Call 211 or check the County page to see if they are open tonight. Libraries are warm in the day.",
+          "actions": [
+            {
+              "label": "Weather shelters",
+              "place": "Severe Weather Shelters"
+            },
+            {
+              "label": "Central Library",
+              "place": "Multnomah County Central Library"
+            }
+          ]
+        },
+        {
+          "title": "Ask for a longer stay",
+          "text": "These don't take walk-ins or same-day beds, but they can get you into a shelter for more than one night.",
+          "items": [
+            "Transition Projects, 650 NW Irving: shelter referrals Mon-Fri 8:30am to 9:30am.",
+            "Pods, tiny-home villages and the City family shelter: call 311 to ask an outreach worker for a referral.",
+            "Veterans: walk in to the VA help center, 1919 SE Belmont."
+          ],
+          "actions": [
+            {
+              "label": "Transition Projects",
+              "place": "Transition Projects"
+            },
+            {
+              "label": "VA help center",
+              "place": "VA Community Resource and Referral Center"
+            }
+          ]
+        }
+      ],
+      "note": "Not safe where you are staying? Call to Safety, 24/7: 503-235-5333. They help you find a domestic violence shelter.",
+      "checked": "2026-11-28",
+      "sources": [
+        "www.portland.gov/shelter-services/overnight-emergency-shelters",
+        "agapevillagepdx.org/shelter",
+        "portlandrescuemission.org",
+        "janusyouth.org/homeless-youth",
+        "211info.org/contact",
+        "multco.us/programs/care-when-its-cold",
+        "tprojects.org/resource-center"
+      ]
+    },
+    {
       "id": "id",
       "title": "Get a free ID",
       "chip": "Free ID",
