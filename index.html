@@ -388,7 +388,15 @@ html.big body { zoom: 1.2; }
   body { background: #fff; }
   html.big body { zoom: 1; }
   body::before, .header .text-size, #home, .weather-alert, .offline-note, .notice, .tools, .filter-row, .search-wrap, #open-hint, .back,
-  .report-box, .footer, .to-top, .card-actions, .more, .print-btn, .stops { display: none !important; }
+  .report-box, .footer, .to-top, .card-actions, .more, .print-btn, .stops, .guide-link { display: none !important; }
+  .g-step { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+  .notice.g-note { display: flex !important; border: 1px solid #999; }
+  .g-step::before { border: 1px solid #000; }
+  .g-step .card-actions { display: block !important; }
+  .g-step .card-btn { display: inline; padding: 0; min-height: 0; border: 0; background: none; color: #000; font-weight: 700; }
+  .g-step .card-btn .ic { display: none; }
+  .g-step .card-btn + .card-btn::before { content: "  ·  "; font-weight: 400; }
+  .g-step a.card-btn[href^="https"]::after { content: ": " attr(href); font-weight: 400; }
   .header { position: static; background: #fff; color: #000; margin: 0; padding: 0 0 4px; border-bottom: 2px solid #000; }
   .crisis { margin: 6px 0; }
   .crisis a { border-color: #999; min-height: 0; padding: 2px; }
@@ -415,11 +423,26 @@ html.big body { zoom: 1.2; }
 .wx.warn .ic { color: var(--orange); margin-top: 1px; }
 .wx a { color: var(--accent); font-weight: 700; }
 .home-search-wrap { margin: 12px 0 4px; }
+#guide-title:focus { outline: none; }
+.g-intro { font-size: 16px; line-height: 1.5; margin: 4px 0 14px; }
+.g-steps { list-style: none; padding: 0; margin: 0; counter-reset: step; display: flex; flex-direction: column; gap: 10px; }
+.g-step { counter-increment: step; position: relative; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 14px 14px 56px; box-shadow: var(--card-shadow); }
+.g-step::before { content: counter(step); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-fg); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.g-step h3 { font-size: 17px; line-height: 1.3; margin: 3px 0 6px; }
+.g-step p, .g-step li { font-size: 15px; line-height: 1.5; }
+.g-step ul { margin: 6px 0 0; padding-left: 20px; }
+.g-step .card-actions { margin-top: 10px; }
+.g-note { margin: 14px 0 0; }
+.g-src { font-size: 13px; color: var(--fg2); margin: 14px 0 0; line-height: 1.5; }
+.g-src a { color: var(--accent); }
+.guide-link { width: 100%; justify-content: flex-start; margin: 0 0 10px; min-height: 52px; font-size: 15px; }
+.guide-link .ic { color: var(--accent); }
 .install { margin: 14px auto 0; }
 .install[hidden] { display: none; }
 @media (min-width: 600px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 900px) {
-  #home, #list, .crisis, .weather-alert, .notice, .offline-note, .report-box, .footer { max-width: 1040px; margin-inline: auto; }
+  #home, #list, #guide, .crisis, .weather-alert, .notice, .offline-note, .report-box, .footer { max-width: 1040px; margin-inline: auto; }
   .head-in { max-width: 1040px; margin-inline: auto; }
 }
 </style>
@@ -469,6 +492,16 @@ html.big body { zoom: 1.2; }
     <div class="soon-list" id="soon-list"></div>
   </div>
   <button type="button" class="chip install" id="install" hidden><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Add to home screen</button>
+</section>
+
+<section id="guide" hidden>
+  <div class="list-head">
+    <button type="button" class="back" id="guide-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+    <h2 class="list-title" id="guide-title" tabindex="-1"></h2>
+  </div>
+  <div class="print-only print-head" id="print-head-g"></div>
+  <div id="guide-body"></div>
+  <button type="button" class="chip print-btn" id="print-guide"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Print this guide</button>
 </section>
 
 <section id="list" hidden>
@@ -533,7 +566,10 @@ let RESOURCES = [];
 let POINTS = [];
 const ALL = () => RESOURCES.concat(POINTS);
 const WATER_Q = /water|drink|fountain|bubbler|thirst|restroom|toilet|bathroom|\bloo\b|potty|\bpee\b|hygiene station/;
-let kindFilter = '';   // '', 'water' or 'restroom', inside Water & Restrooms
+let kindFilter = '';
+// Step-by-step guides from guides.json (page-only; not part of the resources.json contract).
+let GUIDES = [], guideId = null;
+const PHONE_Q = /phone|lifeline|\bsim\b|minutes|cell|wireless|voicemail|texting/;   // '', 'water' or 'restroom', inside Water & Restrooms
 let CATEGORIES = [{id:"all",label:"All"}];
 // Icons are <symbol>s in the sprite at the top of <body>.
 const CATEGORY_ICON = {water:'cup', all:'grid', work:'briefcase', food:'food', shelter:'bed', health:'health', hygiene:'drop', supplies:'shirt', recovery:'sprout', id:'idcard', training:'tool', more:'phone'};
@@ -811,6 +847,7 @@ const SYNONYMS = {
   lawyer: ['legal', 'law'], court: ['legal', 'court'], warrant: ['legal', 'court', 'record'], record: ['expunge', 'record'], fines: ['fines', 'fees'],
   job: ['work', 'jobs'], jobs: ['work'], money: ['work', 'pay'], cash: ['work', 'pay'],
   print: ['printing', 'print'], printer: ['printing'], library: ['library'], internet: ['wi-fi', 'computer'],
+  lifeline: ['phone', 'lifeline'], sim: ['phone'], minutes: ['phone'], cell: ['phone'], cellphone: ['phone'], voicemail: ['voicemail', 'phone'],
   charge: ['charging', 'phone'], charger: ['charging'], wifi: ['wi-fi', 'internet', 'computer'],
   dog: ['pet'], cat: ['pet'], pets: ['pet'], storage: ['store', 'locker'], locker: ['locker', 'storage'],
   kids: ['children', 'famil'], family: ['famil'], youth: ['youth', 'young'], teen: ['youth', 'young', 'teen'],
@@ -1005,7 +1042,7 @@ function renderHome() {
     const st = tileStatus(id, now);
     return `<button type="button" class="tile" data-cat="${id}">${icon(CATEGORY_ICON[id])}<span class="t-label">${esc(name)}</span><span class="t-status${st.on ? ' on' : ''}">${esc(st.text)}</span></button>`;
   }).join('');
-  document.getElementById('chips').innerHTML = SECONDARY.map(id => {
+  document.getElementById('chips').innerHTML = GUIDES.map(g => `<button type="button" class="chip" data-guide="${esc(g.id)}">${icon(g.icon || 'info')}${esc(g.chip || g.title)}</button>`).join('') + SECONDARY.map(id => {
     const n = id === 'all' ? RESOURCES.length : RESOURCES.filter(r => r.cat.includes(id)).length;
     return `<button type="button" class="chip" data-cat="${id}">${icon(CATEGORY_ICON[id])}${esc(id === 'all' ? 'Everything' : label(id))} <span class="n">${n}</span></button>`;
   }).join('');
@@ -1038,6 +1075,7 @@ function showView(v) {
   view = v;
   document.getElementById('home').hidden = v !== 'home';
   document.getElementById('list').hidden = v !== 'list';
+  document.getElementById('guide').hidden = v !== 'guide';
   document.getElementById('to-top').hidden = true;
 }
 // Open a list from the home screen; Back (or the phone's back button) returns home.
@@ -1054,6 +1092,41 @@ function openList(cat, opts = {}) {
   scrollTo(0, 0);
   document.getElementById('list-title').focus({ preventScroll: true });
 }
+function openGuide(id) {
+  guideId = id; showView('guide'); renderGuide();
+  history.pushState({ list: true }, '', '#guide=' + id);
+  scrollTo(0, 0);
+  document.getElementById('guide-title').focus({ preventScroll: true });
+}
+// One button per action: call, open a website, or open a place in this guide.
+function guideAction(a) {
+  if (a.tel) return `<a class="card-btn btn-call" href="tel:${esc(a.tel.replace(/[^0-9+]/g, ''))}">${icon('phone')}${esc(a.label)}</a>`;
+  if (a.place) return `<a class="card-btn btn-web" href="#place=${esc(slug(a.place))}" data-place="${esc(slug(a.place))}">${icon('pin')}${esc(a.label)}</a>`;
+  if (a.url) return `<a class="card-btn btn-web" href="https://${esc(a.url)}" target="_blank" rel="noopener">${icon('globe')}${esc(a.label)}</a>`;
+  return '';
+}
+function renderGuide() {
+  const g = GUIDES.find(x => x.id === guideId);
+  const body = document.getElementById('guide-body');
+  if (!g) { document.getElementById('guide-title').textContent = ''; body.innerHTML = `<div class="empty">${icon('info')}<p>This guide isn't loaded. Call <a href="tel:211">2-1-1</a> for help.</p></div>`; return; }
+  document.getElementById('guide-title').innerHTML = `${icon(g.icon || 'info')}<span>${esc(g.title)}</span>`;
+  const list = items => items && items.length ? '<ul>' + items.map(t => `<li>${esc(t)}</li>`).join('') + '</ul>' : '';
+  body.innerHTML = `<p class="g-intro">${esc(g.intro)}</p><ol class="g-steps">` + g.steps.map(st =>
+    `<li class="g-step"><h3>${esc(st.title)}</h3>${st.text ? `<p>${esc(st.text)}</p>` : ''}${list(st.items)}` +
+    (st.actions && st.actions.length ? `<div class="card-actions">${st.actions.map(guideAction).join('')}</div>` : '') + '</li>').join('') + '</ol>' +
+    (g.note ? `<div class="notice g-note">${icon('info')}<div>${esc(g.note)}</div></div>` : '') +
+    `<p class="g-src">Checked ${esc(new Date(g.checked + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }))} from official sources: ` +
+    [...new Map(g.sources.map(u => [u.split('/')[0].replace(/^www\./, ''), u])).entries()].map(([h, u]) => `<a href="https://${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`).join(', ') + '.</p>';
+}
+document.getElementById('guide-back').addEventListener('click', goHome);
+document.getElementById('print-guide').addEventListener('click', () => print());
+document.getElementById('guide-body').addEventListener('click', e => {
+  const a = e.target.closest('[data-place]'); if (!a) return;
+  e.preventDefault();
+  const id = a.dataset.place, isPoint = POINTS.some(r => slug(r.name) === id);
+  const r = ALL().find(x => slug(x.name) === id);
+  openList(isPoint ? 'water' : (r && r.cat[0]) || 'all'); pendingPlace = id; showPlace();
+});
 function goHome() {
   if (history.state && history.state.list) { history.back(); return; }
   showView('home'); renderHome();
@@ -1067,22 +1140,24 @@ function listHash() {
 }
 addEventListener('popstate', () => {
   loadView(); applyView();
-  document.getElementById(view === 'list' ? 'list-title' : 'needs-label').focus({ preventScroll: true });
+  document.getElementById(view === 'list' ? 'list-title' : view === 'guide' ? 'guide-title' : 'needs-label').focus({ preventScroll: true });
 });
 function applyView() {
   showView(view);
   document.getElementById('search').value = searchQuery;
   syncOpenButton(); renderFilters();
   if (view === 'list') renderCards();
+  if (view === 'guide') renderGuide();
 }
 document.getElementById('tiles').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) openList(b.dataset.cat); });
-document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) openList(b.dataset.cat); });
+document.getElementById('chips').addEventListener('click', e => { const g = e.target.closest('[data-guide]'); if (g) return openGuide(g.dataset.guide); const b = e.target.closest('[data-cat]'); if (b) openList(b.dataset.cat); });
 document.getElementById('back').addEventListener('click', goHome);
 document.getElementById('print-list').addEventListener('click', () => print());
 // Paper copies say what they are and when they were printed, since hours change.
 addEventListener('beforeprint', () => {
-  const t = document.getElementById('list-title').textContent;
+  const t = document.getElementById(view === 'guide' ? 'guide-title' : 'list-title').textContent;
   const when = new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  if (view === 'guide') { document.getElementById('print-head-g').innerHTML = `Printed ${esc(when)}. Live version: resources.healingnationsfoundation.org/#guide=${esc(guideId)}`; return; }
   document.getElementById('print-head').innerHTML = `<strong>${esc(t)}</strong>: ${esc(document.getElementById('results-info').textContent)}<br>Printed ${esc(when)}. Hours change, so call ahead. Live list: resources.healingnationsfoundation.org`;
 });
 for (const id of ['soon-list', 'mine-list']) document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('.soon-row'); if (b) goPlace(b.dataset.place, b.dataset.cat); });
@@ -1124,6 +1199,8 @@ function showPlace() {
 function loadView() {
   const m = location.hash.match(/^#place=([a-z0-9-]+)$/);
   if (m) { pendingPlace = m[1]; openOnly = false; laterToday = false; activeFilter = POINTS.some(r => slug(r.name) === m[1]) ? 'water' : 'all'; searchQuery = ''; view = 'list'; return; }
+  const gm = location.hash.match(/^#guide=([a-z0-9-]+)$/);
+  if (gm) { guideId = gm[1]; view = 'guide'; return; }
   if (!location.hash || location.hash === '#') { view = 'home'; openOnly = false; laterToday = false; searchQuery = ''; return; }
   view = 'list';
   const parts = decodeURIComponent(location.hash.slice(1)).split('+');
@@ -1199,7 +1276,9 @@ function renderCards() {
   const savedSet = new Set(getSaved());
   document.getElementById('print-list').hidden = !filtered.length;
   const askNear = activeFilter === 'water' && !near ? `<button type="button" class="near-now water-near" id="water-near">${icon('locate')}Show the closest to me</button>` : '';
-  el.innerHTML = askNear + filtered.map(r => {
+  const gl = GUIDES.filter(g => (g.cat && activeFilter === g.cat && !q) || (q && new RegExp(g.match || '^$').test(q)))
+    .map(g => `<button type="button" class="chip guide-link" data-guide="${esc(g.id)}">${icon(g.icon || 'info')}${esc(g.link || g.title)}</button>`).join('');
+  el.innerHTML = gl + askNear + filtered.map(r => {
     let tags = '';
     const badge = weatherOpen && r.name === 'Severe Weather Shelters' ? { cls: 'tag-open', text: 'Open tonight' } : statusBadge(r, now);
     if (badge) tags += `<span class="tag ${badge.cls}">${esc(badge.text)}</span>`;
@@ -1298,6 +1377,7 @@ document.getElementById('cards').addEventListener('click', e => {
   const sv = e.target.closest('.btn-save');
   if (sv) toggleSaved(sv);
   if (e.target.closest('#water-near')) requestNear();
+  const gb = e.target.closest('.guide-link'); if (gb) return openGuide(gb.dataset.guide);
   const row = e.target.closest('.soon-row');
   if (row) goPlace(row.dataset.place, row.dataset.cat);
 });
@@ -1361,6 +1441,7 @@ fetch('resources.json', {cache: 'no-cache'})
     if (pub) { POINTS = pub.resources; data.categories = data.categories.concat(pub.categories); }
     return data;
   }))
+  .then(data => fetch('guides.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null).then(g => { if (g) GUIDES = g.guides; return data; }))
   .then(data => {
     RESOURCES = data.resources;
     CATEGORIES = [{id:'all', label:'All'}, ...data.categories];

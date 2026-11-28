@@ -1,0 +1,109 @@
+{
+  "about": "Step-by-step guides shown in the Portland Resource Guide. Page-only (not part of the resources.json contract). Every fact is from an official source listed in each guide; re-check them when you edit.",
+  "guides": [
+    {
+      "id": "phone",
+      "title": "Get a free phone",
+      "chip": "Free phone",
+      "link": "How to get a free phone, step by step",
+      "icon": "phone",
+      "cat": "more",
+      "match": "phone|lifeline|\\bsim\\b|minutes|cell|wireless",
+      "intro": "Oregon Lifeline gives you a free SIM card with monthly talk, text and data. You put it in a phone you already have. Here's how to get it, and how to stay reachable until it comes.",
+      "steps": [
+        {
+          "title": "Check that you qualify",
+          "text": "You can get it if you are 18 or older and you, or someone you share money with, gets one of these:",
+          "items": [
+            "SNAP (food stamps) or OHP (Medicaid). Then you send no paperwork.",
+            "SSI, Section 8 or public housing, or a VA pension",
+            "Or your income is $21,546 a year or less (1 person, 2026)",
+            "Living in a shelter? You count as your own household."
+          ],
+          "actions": [
+            { "label": "No OHP yet? Apply", "place": "Oregon Health Plan (OHP)" }
+          ]
+        },
+        {
+          "title": "Have a phone ready",
+          "text": "The free service is a SIM card, not a phone. It needs an unlocked smartphone that works on 4G or 5G. If you don't have one:",
+          "items": [
+            "Veterans who are homeless: the VA can give you a phone if your VA clinician recommends it. Ask at the VA, or call 877-424-3838.",
+            "On OHP: your health plan may pay for a cell phone as an extra service. Ask your plan."
+          ],
+          "actions": [
+            { "label": "VA help center", "place": "VA Community Resource and Referral Center" },
+            { "label": "877-424-3838", "tel": "8774243838" }
+          ]
+        },
+        {
+          "title": "Apply with Access Wireless",
+          "text": "It's the only company that gives free Lifeline cell service in Portland. Apply by phone, online, or by mail. Have ready:",
+          "items": [
+            "Your full Social Security number",
+            "A photo ID, if they ask for one",
+            "An address. No home? Give a shelter, a friend's address, or describe where you stay. Your mailing address can be General Delivery (step 4)."
+          ],
+          "actions": [
+            { "label": "1-888-900-5899", "tel": "18889005899" },
+            { "label": "Apply online", "url": "www.accesswireless.com/lifeline" }
+          ]
+        },
+        {
+          "title": "Get your SIM card",
+          "text": "Approval takes about 3 to 4 weeks (up to 45 days by mail). Ask Access Wireless where they can send your SIM card. If you don't have a mailing address, you can get mail at the main post office:",
+          "items": [
+            "Your name, GENERAL DELIVERY, PORTLAND OR 97208-9999",
+            "Pick it up at 745 NW Hoyt St, Mon-Fri 8am-6:30pm, Sat 8:15am-5:30pm. Bring photo ID. Mail is held 30 days."
+          ],
+          "actions": [
+            { "label": "Post office 503-200-2400", "tel": "5032002400" }
+          ]
+        },
+        {
+          "title": "Keep it working",
+          "items": [
+            "Use it at least once every 30 days: call, text, or use data. If you don't, the service stops (you get a warning first).",
+            "Renew once a year when they ask.",
+            "Your plan has monthly talk, unlimited texts and data. Ask Access Wireless what's on your plan."
+          ]
+        },
+        {
+          "title": "Stay reachable until then",
+          "items": [
+            "Free Wi-Fi at every library. Wi-Fi apps like TextNow give you a free number for calls and texts over Wi-Fi.",
+            "Charge your phone: NW Glisan Oasis (daily 7am-9:30pm), Ground Score, Hygiene4All.",
+            "Use a phone and Wi-Fi at JOIN's day space on NE 81st."
+          ],
+          "actions": [
+            { "label": "Libraries", "place": "Multnomah County Central Library" },
+            { "label": "NW Glisan Oasis", "place": "NW Glisan Oasis Day Center" },
+            { "label": "JOIN", "place": "JOIN" }
+          ]
+        },
+        {
+          "title": "Questions or a problem?",
+          "text": "Call Oregon Lifeline at the Public Utility Commission, Monday to Friday, 9am to 4pm.",
+          "actions": [
+            { "label": "800-848-4442", "tel": "8008484442" }
+          ]
+        }
+      ],
+      "note": "The Affordable Connectivity Program (ACP) ended June 1, 2024. Anyone offering you a free phone through ACP is out of date. Lifeline is the program that still runs.",
+      "checked": "2026-11-28",
+      "sources": [
+        "www.oregon.gov/puc/pages/oregon-lifeline.aspx",
+        "www.oregon.gov/puc/pages/free-service.aspx",
+        "www.oregon.gov/puc/pages/lifeline-faq.aspx",
+        "www.lifelinesupport.org/faqs/",
+        "www.usac.org/about/affordable-connectivity-program/",
+        "www.accesswireless.com/lifeline",
+        "pe.usps.com/text/dmm300/508.htm",
+        "tools.usps.com/locations/details/1439949",
+        "content.govdelivery.com/accounts/USVAOIA/bulletins/424f275",
+        "help.textnow.com/hc/en-us/articles/360043031633-Getting-started-with-TextNow",
+        "211info.org/get-help/basic-needs/mobile-devices"
+      ]
+    }
+  ]
+}

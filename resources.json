@@ -479,11 +479,11 @@
     },
     {
       "name": "Oregon Lifeline",
-      "sub": "Free Phone",
+      "sub": "Free SIM card with monthly talk, text and data",
       "cat": [
         "more"
       ],
-      "desc": "Free wireless phone service through Access Wireless if you receive Medicaid, SNAP, TANF, or SSI. One phone per household.",
+      "desc": "A free SIM card with monthly talk, unlimited texts and data, through Access Wireless, for an unlocked 4G/5G phone. For people 18+ on SNAP, OHP (Medicaid), SSI, Section 8, a VA pension, or low income. Free phones are no longer included.",
       "hours": {
         "mon": "09:00-16:00",
         "tue": "09:00-16:00",
@@ -495,7 +495,10 @@
       },
       "hoursText": "Call 1-800-848-4442, Mon-Fri 9am-4pm",
       "phone": "18008484442",
-      "noId": false
+      "noId": false,
+      "detail": "Apply with Access Wireless at 1-888-900-5899 or accesswireless.com/lifeline; have your full Social Security number. No home address? You can give a shelter, describe where you stay, and use General Delivery for mail. Use it once every 30 days or it stops. This line (the Public Utility Commission) answers questions Mon-Fri 9am-4pm. The ACP program ended in 2024.",
+      "url": "www.oregon.gov/puc/pages/oregon-lifeline.aspx",
+      "urlLabel": "Oregon Lifeline"
     },
     {
       "name": "Social Security Card",
