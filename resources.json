@@ -463,12 +463,12 @@
     },
     {
       "name": "Oregon Free ID Card",
-      "sub": "HB 3026 - DMV Fee Waiver",
+      "sub": "DMV fee waiver for people experiencing homelessness",
       "cat": [
         "id"
       ],
-      "desc": "Oregon law waives the $44.50 state ID card fee for people experiencing homelessness. Get a Declaration of Homelessness form first.",
-      "detail": "Go to Transition Projects (650 NW Irving St) to get the Declaration form, then take it to the DMV.",
+      "desc": "Oregon law makes a standard state ID card free for people experiencing homelessness, with two free replacements. You need a Determination of Homelessness form (DMV 735-7183) signed by a shelter or service agency.",
+      "detail": "Transition Projects (650 NW Irving St) gives out the form. Take it to any DMV within 60 days; it also counts as your proof of address. A REAL ID costs $30 more. If you have a valid driver license, you must give it up to get the free ID.",
       "addr": "650 NW Irving St, Portland, OR",
       "geo": [
         45.528,

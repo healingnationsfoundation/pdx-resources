@@ -438,6 +438,7 @@ html.big body { zoom: 1.2; }
 .g-src a { color: var(--accent); }
 .guide-link { width: 100%; justify-content: flex-start; margin: 0 0 10px; min-height: 52px; font-size: 15px; }
 .guide-link .ic { color: var(--accent); }
+.soon-row > .ic.chev { width: 18px; height: 18px; color: var(--fg2); transform: rotate(180deg); }
 .install { margin: 14px auto 0; }
 .install[hidden] { display: none; }
 @media (min-width: 600px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
@@ -483,6 +484,10 @@ html.big body { zoom: 1.2; }
   <h2 class="section-label" id="needs-label" tabindex="-1">What do you need?</h2>
   <div class="tiles" id="tiles"></div>
   <div class="chips" id="chips"></div>
+  <div class="soon" id="howto" hidden>
+    <h2 class="section-label">Step by step</h2>
+    <div class="soon-list" id="howto-list"></div>
+  </div>
   <div class="soon" id="mine" hidden>
     <h2 class="section-label">Your saved places</h2>
     <div class="soon-list" id="mine-list"></div>
@@ -847,6 +852,7 @@ const SYNONYMS = {
   lawyer: ['legal', 'law'], court: ['legal', 'court'], warrant: ['legal', 'court', 'record'], record: ['expunge', 'record'], fines: ['fines', 'fees'],
   job: ['work', 'jobs'], jobs: ['work'], money: ['work', 'pay'], cash: ['work', 'pay'],
   print: ['printing', 'print'], printer: ['printing'], library: ['library'], internet: ['wi-fi', 'computer'],
+  ebt: ['snap'], stamps: ['snap'], medicaid: ['ohp', 'medicaid'], insurance: ['ohp'], dmv: ['id card', 'dmv'],
   lifeline: ['phone', 'lifeline'], sim: ['phone'], minutes: ['phone'], cell: ['phone'], cellphone: ['phone'], voicemail: ['voicemail', 'phone'],
   charge: ['charging', 'phone'], charger: ['charging'], wifi: ['wi-fi', 'internet', 'computer'],
   dog: ['pet'], cat: ['pet'], pets: ['pet'], storage: ['store', 'locker'], locker: ['locker', 'storage'],
@@ -1042,7 +1048,9 @@ function renderHome() {
     const st = tileStatus(id, now);
     return `<button type="button" class="tile" data-cat="${id}">${icon(CATEGORY_ICON[id])}<span class="t-label">${esc(name)}</span><span class="t-status${st.on ? ' on' : ''}">${esc(st.text)}</span></button>`;
   }).join('');
-  document.getElementById('chips').innerHTML = GUIDES.map(g => `<button type="button" class="chip" data-guide="${esc(g.id)}">${icon(g.icon || 'info')}${esc(g.chip || g.title)}</button>`).join('') + SECONDARY.map(id => {
+  document.getElementById('howto').hidden = !GUIDES.length;
+  document.getElementById('howto-list').innerHTML = GUIDES.map(g => `<button type="button" class="soon-row" data-guide="${esc(g.id)}">${icon(g.icon || 'info')}<span class="s-main"><span class="s-name">${esc(g.title)}</span><span class="s-sub">${esc(g.sub || '')}</span></span>${icon('back', 'ic chev')}</button>`).join('');
+  document.getElementById('chips').innerHTML = SECONDARY.map(id => {
     const n = id === 'all' ? RESOURCES.length : RESOURCES.filter(r => r.cat.includes(id)).length;
     return `<button type="button" class="chip" data-cat="${id}">${icon(CATEGORY_ICON[id])}${esc(id === 'all' ? 'Everything' : label(id))} <span class="n">${n}</span></button>`;
   }).join('');
@@ -1161,6 +1169,7 @@ addEventListener('beforeprint', () => {
   document.getElementById('print-head').innerHTML = `<strong>${esc(t)}</strong>: ${esc(document.getElementById('results-info').textContent)}<br>Printed ${esc(when)}. Hours change, so call ahead. Live list: resources.healingnationsfoundation.org`;
 });
 for (const id of ['soon-list', 'mine-list']) document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('.soon-row'); if (b) goPlace(b.dataset.place, b.dataset.cat); });
+document.getElementById('howto-list').addEventListener('click', e => { const b = e.target.closest('[data-guide]'); if (b) openGuide(b.dataset.guide); });
 // Larger text: one tap, remembered on this phone.
 const textBtn = document.getElementById('text-size');
 textBtn.setAttribute('aria-pressed', document.documentElement.classList.contains('big') ? 'true' : 'false');
@@ -1255,15 +1264,17 @@ function renderCards() {
       (near ? ' · nearest first' : openCount ? ` · ${openCount} open now, shown first` : '');
   }
 
+  const gl = GUIDES.filter(g => (g.cat && activeFilter === g.cat && !q) || (q && new RegExp(g.match || '^$').test(q)))
+    .map(g => `<button type="button" class="chip guide-link" data-guide="${esc(g.id)}">${icon(g.icon || 'info')}${esc(g.link || g.title)}</button>`).join('');
   if (!filtered.length) {
     document.getElementById('print-list').hidden = true;
     const next = openOnly ? openingSoon(matching.filter(r => !noIdOnly || r.noId === true), now, 720).slice(0, 3) : [];
-    el.innerHTML = (openOnly || laterToday) && matching.length
+    el.innerHTML = gl + ((openOnly || laterToday) && matching.length
       ? `<div class="empty">${icon('clock')}<p>Nothing here shows as open ${openOnly ? 'right now' : 'for the rest of today'}.${noHours ? ' Some places have no set hours, so call ahead.' : ''}<br>Need help now? Call <a href="tel:211">2-1-1</a>.</p>` +
         (next.length ? `<p class="soon-title">Opens next</p><div class="soon-list">${next.map(([r, n]) => soonRow(r, n, now, activeFilter !== 'all' ? activeFilter : null)).join('')}</div>` : '') + `<button type="button" class="btn-show-all" id="show-all">Show everything${where}</button></div>`
       : `<div class="empty">${icon('search')}<p>Nothing matches${q ? ` "${esc(searchQuery)}"` : ''}${activeFilter !== 'all' ? ' in this category' : ''}. Try a simple word:</p>` +
         `<div class="suggest">${['bed', 'food', 'shower', 'blanket', 'doctor', 'detox', 'ID', 'job'].map(w => `<button type="button" class="btn-show-all" data-q="${w}">${w}</button>`).join('')}</div>` +
-        `<p>Or call <a href="tel:211">2-1-1</a> and ask.</p></div>`;
+        `<p>Or call <a href="tel:211">2-1-1</a> and ask.</p></div>`);
     const showAll = document.getElementById('show-all');
     if (showAll) showAll.addEventListener('click', () => setTime(null));
     el.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
@@ -1276,8 +1287,6 @@ function renderCards() {
   const savedSet = new Set(getSaved());
   document.getElementById('print-list').hidden = !filtered.length;
   const askNear = activeFilter === 'water' && !near ? `<button type="button" class="near-now water-near" id="water-near">${icon('locate')}Show the closest to me</button>` : '';
-  const gl = GUIDES.filter(g => (g.cat && activeFilter === g.cat && !q) || (q && new RegExp(g.match || '^$').test(q)))
-    .map(g => `<button type="button" class="chip guide-link" data-guide="${esc(g.id)}">${icon(g.icon || 'info')}${esc(g.link || g.title)}</button>`).join('');
   el.innerHTML = gl + askNear + filtered.map(r => {
     let tags = '';
     const badge = weatherOpen && r.name === 'Severe Weather Shelters' ? { cls: 'tag-open', text: 'Open tonight' } : statusBadge(r, now);

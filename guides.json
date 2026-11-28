@@ -2,6 +2,252 @@
   "about": "Step-by-step guides shown in the Portland Resource Guide. Page-only (not part of the resources.json contract). Every fact is from an official source listed in each guide; re-check them when you edit.",
   "guides": [
     {
+      "id": "id",
+      "title": "Get a free ID",
+      "chip": "Free ID",
+      "sub": "Free Oregon ID card, birth certificate and Social Security card",
+      "link": "How to get a free ID, step by step",
+      "icon": "idcard",
+      "cat": "id",
+      "match": "\bid\b|identification|dmv|birth cert|social security",
+      "intro": "If you are experiencing homelessness, the State of Oregon gives you a standard ID card for free. An ID makes everything else easier: jobs, benefits, mail, housing. Here's how.",
+      "steps": [
+        {
+          "title": "Get the free-ID form",
+          "text": "Ask for a Determination of Homelessness (DMV form 735-7183). A nonprofit or state agency that serves people experiencing homelessness signs it for you.",
+          "items": [
+            "Transition Projects gives out this form at its Resource Center, 650 NW Irving St, Mon-Fri 8:30am-3:30pm.",
+            "Take it to the DMV within 60 days of when it's signed."
+          ],
+          "actions": [
+            {
+              "label": "Transition Projects",
+              "place": "Transition Projects"
+            },
+            {
+              "label": "503-280-4700",
+              "tel": "5032804700"
+            }
+          ]
+        },
+        {
+          "title": "Bring proof of who you are",
+          "text": "Bring originals or certified copies. Photocopies are not accepted.",
+          "items": [
+            "One document with your name and birth date, like a U.S. passport or an old Oregon license or ID",
+            "Or two documents from different places, at least one with your name and birth date",
+            "Your Social Security number, if you have one",
+            "No documents? Get your birth certificate first (step 4)."
+          ]
+        },
+        {
+          "title": "Go to the DMV",
+          "text": "Ask for a standard ID card. It is free with the form. (A REAL ID costs $30 more, and Oregon doesn't require one.)",
+          "items": [
+            "No home address? The form counts as your proof of address. You can describe where you stay, like \"under the west end of Burnside Bridge,\" plus a mailing address.",
+            "If you have a valid driver license, or could get it back, you have to give it up to get the free ID.",
+            "Your card comes in the mail within 20 days. You get a paper copy the same day.",
+            "Lose it? You get two free replacements, in person."
+          ],
+          "actions": [
+            {
+              "label": "DMV 503-299-9999",
+              "tel": "5032999999"
+            },
+            {
+              "label": "DMV offices",
+              "url": "www.oregon.gov/odot/DMV/Pages/Offices/index.aspx"
+            }
+          ]
+        },
+        {
+          "title": "Need a birth certificate?",
+          "text": "If you are experiencing homelessness, you can get your own birth certificate for free through a service provider that takes part in the state program. Ask a shelter or day center, or see the state's list.",
+          "items": [
+            "Born in another state? The CDC lists where each state sends birth certificates from."
+          ],
+          "actions": [
+            {
+              "label": "Free birth certificates",
+              "url": "www.oregon.gov/oha/PH/BIRTHDEATHCERTIFICATES/GETVITALRECORDS/Pages/homeless-resources.aspx"
+            },
+            {
+              "label": "Other states",
+              "url": "www.cdc.gov/nchs/w2w/index.htm"
+            }
+          ]
+        },
+        {
+          "title": "Replace your Social Security card",
+          "text": "A new card is always free. Ask by phone or at an office. You will need an ID, like your new state ID card. The card comes by mail in 5 to 10 business days.",
+          "items": [
+            "Portland offices: 1538 SW Yamhill St and 17925 SE Division St, Mon-Fri 9am-4pm"
+          ],
+          "actions": [
+            {
+              "label": "1-800-772-1213",
+              "tel": "18007721213"
+            }
+          ]
+        },
+        {
+          "title": "Keep your mail coming",
+          "text": "DMV and Social Security mail your cards. Transition Projects offers mail service, or use General Delivery at the main post office, 745 NW Hoyt St (photo ID to pick up).",
+          "actions": [
+            {
+              "label": "Get a free phone too",
+              "url": "resources.healingnationsfoundation.org/#guide=phone"
+            }
+          ]
+        }
+      ],
+      "note": "These are free from the State of Oregon and Social Security. You never need to pay someone to get them for you.",
+      "checked": "2026-11-28",
+      "sources": [
+        "www.oregon.gov/odot/DMV/Pages/DriverID/IDget.aspx",
+        "www.oregon.gov/odot/DMV/Pages/DriverID/IDProof.aspx",
+        "www.oregon.gov/odot/dmv/pages/real_id.aspx",
+        "www.oregon.gov/odot/dmv/pages/community_partner_resources.aspx",
+        "www.oregonlegislature.gov/bills_laws/ors/ors807.html",
+        "www.oregon.gov/oha/PH/BIRTHDEATHCERTIFICATES/GETVITALRECORDS/Pages/homeless-resources.aspx",
+        "www.cdc.gov/nchs/w2w/index.htm",
+        "www.ssa.gov/number-card/replace-card",
+        "www.tprojects.org/resource-center"
+      ]
+    },
+    {
+      "id": "benefits",
+      "title": "Get food stamps and free health care",
+      "chip": "SNAP + OHP",
+      "sub": "SNAP food benefits and OHP health coverage, one application",
+      "link": "How to get SNAP and OHP, step by step",
+      "icon": "food",
+      "cat": "food",
+      "match": "snap|food stamp|ebt|\bohp\b|medicaid|benefits|insurance",
+      "intro": "SNAP puts money for groceries on a card every month. OHP is free health coverage. You can apply for both at once, and you don't need a home address.",
+      "steps": [
+        {
+          "title": "Apply for both at once",
+          "text": "Pick one way:",
+          "items": [
+            "Call 800-699-9075, Mon-Fri 7am-6pm.",
+            "Online at ONE.Oregon.gov (you make a free account). A library computer works.",
+            "In person at any ODHS office (list in step 6)."
+          ],
+          "actions": [
+            {
+              "label": "800-699-9075",
+              "tel": "8006999075"
+            },
+            {
+              "label": "ONE.Oregon.gov",
+              "url": "one.oregon.gov"
+            }
+          ]
+        },
+        {
+          "title": "No home address? That's OK",
+          "items": [
+            "You don't need a fixed address to apply.",
+            "For mail, give a shelter, a friend's address, or General Delivery at the main post office (745 NW Hoyt St). An ODHS office can't be your mailing address.",
+            "Give a phone number if you have one so they can call you."
+          ],
+          "actions": [
+            {
+              "label": "Get a free phone",
+              "url": "resources.healingnationsfoundation.org/#guide=phone"
+            }
+          ]
+        },
+        {
+          "title": "Ask for emergency SNAP",
+          "text": "If your income this month is under $150 and you have $100 or less, you can get food benefits within 7 days. Ask for it when you apply.",
+          "items": [
+            "You only have to prove who you are. Other papers can come later."
+          ]
+        },
+        {
+          "title": "Do the interview",
+          "text": "About 45 minutes, by phone or in person. You can ask to do it face to face.",
+          "items": [
+            "You don't need a photo ID. Other papers, or a person who knows you, can confirm who you are.",
+            "Missed it? Call within 30 days of applying.",
+            "Your EBT card is usually given to you at the office after the interview, where you pick a PIN. It can be mailed instead."
+          ],
+          "actions": [
+            {
+              "label": "Lost EBT card 1-855-328-6715",
+              "tel": "18553286715"
+            }
+          ]
+        },
+        {
+          "title": "Know the SNAP work rules",
+          "text": "If you are 18 to 64 with no child under 14 on your case, SNAP may stop after 3 months unless you work, volunteer or train about 80 hours a month. Since 2025 being homeless no longer excuses you from this.",
+          "items": [
+            "Some people are still excused, for example for health reasons. Call to ask: 833-947-1694, Mon-Fri 8am-5pm."
+          ],
+          "actions": [
+            {
+              "label": "833-947-1694",
+              "tel": "8339471694"
+            }
+          ]
+        },
+        {
+          "title": "ODHS offices in Portland",
+          "text": "All open Mon-Fri 8am-5pm.",
+          "items": [
+            "Five Oak (downtown): 290 SW 5th Ave, 971-673-1400",
+            "Alberta: 30 N Webster St, 971-673-6900",
+            "Northeast: 4299 NE Killingsworth St, 971-673-5722",
+            "East Portland: 11826 NE Glisan St, 971-673-0909",
+            "Southeast: 8129 SE Malden St, 971-673-2550",
+            "St. Johns: 6443 N Lombard St, 971-673-5500",
+            "Gresham: 635 SE 223rd Ave, 971-673-8500"
+          ],
+          "actions": [
+            {
+              "label": "Downtown 971-673-1400",
+              "tel": "9716731400"
+            }
+          ]
+        },
+        {
+          "title": "Using OHP",
+          "items": [
+            "OHP is free. Coverage starts the first day of the month you apply, and you can ask for up to 3 months before that.",
+            "Most clinics in this guide take OHP.",
+            "OHP may also help with housing costs for members who are homeless or about to be. Ask your health plan. Not everyone qualifies.",
+            "OHP questions: 1-800-273-0557."
+          ],
+          "actions": [
+            {
+              "label": "Find a clinic",
+              "place": "Old Town Clinic"
+            },
+            {
+              "label": "Free help applying",
+              "url": "healthcare.oregon.gov/Pages/find-help.aspx"
+            }
+          ]
+        }
+      ],
+      "note": "Oregon doesn't let SNAP buy hot restaurant meals yet. The state says it is building that program.",
+      "checked": "2026-11-28",
+      "sources": [
+        "www.oregon.gov/odhs/food/pages/snap.aspx",
+        "www.oregon.gov/odhs/food/pages/snap-interviews.aspx",
+        "www.oregon.gov/odhs/food/pages/snap-time-limits.aspx",
+        "www.oregon.gov/odhs/benefits/open/open-2026-04.pdf",
+        "www.oregon.gov/odhs/agency/pages/ssp-rmp.aspx",
+        "www.oregon.gov/odhs/Pages/office-finder.aspx?serviceid=22",
+        "www.oregon.gov/oha/hsd/ohp/pages/apply.aspx",
+        "www.oregon.gov/oha/hsd/medicaid-policy/pages/hrsn.aspx",
+        "healthcare.oregon.gov/Pages/find-help.aspx"
+      ]
+    },
+    {
       "id": "phone",
       "title": "Get a free phone",
       "chip": "Free phone",
@@ -21,7 +267,10 @@
             "Living in a shelter? You count as your own household."
           ],
           "actions": [
-            { "label": "No OHP yet? Apply", "place": "Oregon Health Plan (OHP)" }
+            {
+              "label": "No OHP yet? Apply",
+              "place": "Oregon Health Plan (OHP)"
+            }
           ]
         },
         {
@@ -32,8 +281,14 @@
             "On OHP: your health plan may pay for a cell phone as an extra service. Ask your plan."
           ],
           "actions": [
-            { "label": "VA help center", "place": "VA Community Resource and Referral Center" },
-            { "label": "877-424-3838", "tel": "8774243838" }
+            {
+              "label": "VA help center",
+              "place": "VA Community Resource and Referral Center"
+            },
+            {
+              "label": "877-424-3838",
+              "tel": "8774243838"
+            }
           ]
         },
         {
@@ -45,8 +300,14 @@
             "An address. No home? Give a shelter, a friend's address, or describe where you stay. Your mailing address can be General Delivery (step 4)."
           ],
           "actions": [
-            { "label": "1-888-900-5899", "tel": "18889005899" },
-            { "label": "Apply online", "url": "www.accesswireless.com/lifeline" }
+            {
+              "label": "1-888-900-5899",
+              "tel": "18889005899"
+            },
+            {
+              "label": "Apply online",
+              "url": "www.accesswireless.com/lifeline"
+            }
           ]
         },
         {
@@ -57,7 +318,10 @@
             "Pick it up at 745 NW Hoyt St, Mon-Fri 8am-6:30pm, Sat 8:15am-5:30pm. Bring photo ID. Mail is held 30 days."
           ],
           "actions": [
-            { "label": "Post office 503-200-2400", "tel": "5032002400" }
+            {
+              "label": "Post office 503-200-2400",
+              "tel": "5032002400"
+            }
           ]
         },
         {
@@ -76,16 +340,28 @@
             "Use a phone and Wi-Fi at JOIN's day space on NE 81st."
           ],
           "actions": [
-            { "label": "Libraries", "place": "Multnomah County Central Library" },
-            { "label": "NW Glisan Oasis", "place": "NW Glisan Oasis Day Center" },
-            { "label": "JOIN", "place": "JOIN" }
+            {
+              "label": "Libraries",
+              "place": "Multnomah County Central Library"
+            },
+            {
+              "label": "NW Glisan Oasis",
+              "place": "NW Glisan Oasis Day Center"
+            },
+            {
+              "label": "JOIN",
+              "place": "JOIN"
+            }
           ]
         },
         {
           "title": "Questions or a problem?",
           "text": "Call Oregon Lifeline at the Public Utility Commission, Monday to Friday, 9am to 4pm.",
           "actions": [
-            { "label": "800-848-4442", "tel": "8008484442" }
+            {
+              "label": "800-848-4442",
+              "tel": "8008484442"
+            }
           ]
         }
       ],
@@ -103,7 +379,8 @@
         "content.govdelivery.com/accounts/USVAOIA/bulletins/424f275",
         "help.textnow.com/hc/en-us/articles/360043031633-Getting-started-with-TextNow",
         "211info.org/get-help/basic-needs/mobile-devices"
-      ]
+      ],
+      "sub": "Free SIM card with talk, text and data"
     }
   ]
 }
