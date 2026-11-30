@@ -6,25 +6,16 @@
     "source": "https://www.multco.us/care-when-its-cold"
   },
   "forecast": {
-    "updated": "2026-11-30T00:41:19+00:00",
+    "updated": "2026-11-30T10:41:21+00:00",
     "periods": [
       {
-        "name": "This Afternoon",
-        "start": "2026-11-29T17:00:00-08:00",
-        "end": "2026-11-29T18:00:00-08:00",
-        "isDaytime": true,
-        "temp": 49,
-        "unit": "F",
-        "short": "Light Rain"
-      },
-      {
-        "name": "Tonight",
-        "start": "2026-11-29T18:00:00-08:00",
+        "name": "Overnight",
+        "start": "2026-11-30T02:00:00-08:00",
         "end": "2026-11-30T06:00:00-08:00",
         "isDaytime": false,
         "temp": 46,
         "unit": "F",
-        "short": "Light Rain"
+        "short": "Rain"
       },
       {
         "name": "Monday",
@@ -40,9 +31,18 @@
         "start": "2026-11-30T18:00:00-08:00",
         "end": "2026-12-01T06:00:00-08:00",
         "isDaytime": false,
-        "temp": 45,
+        "temp": 46,
         "unit": "F",
         "short": "Light Rain Likely"
+      },
+      {
+        "name": "Tuesday",
+        "start": "2026-12-01T06:00:00-08:00",
+        "end": "2026-12-01T18:00:00-08:00",
+        "isDaytime": true,
+        "temp": 51,
+        "unit": "F",
+        "short": "Chance Light Rain then Mostly Cloudy"
       }
     ],
     "source": "https://forecast.weather.gov/MapClick.php?lat=45.5152&lon=-122.6784"
