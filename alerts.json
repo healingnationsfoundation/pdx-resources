@@ -6,43 +6,43 @@
     "source": "https://www.multco.us/care-when-its-cold"
   },
   "forecast": {
-    "updated": "2026-12-01T00:41:23+00:00",
+    "updated": "2026-12-01T19:41:23+00:00",
     "periods": [
       {
         "name": "This Afternoon",
-        "start": "2026-11-30T17:00:00-08:00",
-        "end": "2026-11-30T18:00:00-08:00",
-        "isDaytime": true,
-        "temp": 55,
-        "unit": "F",
-        "short": "Chance Light Rain"
-      },
-      {
-        "name": "Tonight",
-        "start": "2026-11-30T18:00:00-08:00",
-        "end": "2026-12-01T06:00:00-08:00",
-        "isDaytime": false,
-        "temp": 46,
-        "unit": "F",
-        "short": "Chance Light Rain"
-      },
-      {
-        "name": "Tuesday",
-        "start": "2026-12-01T06:00:00-08:00",
+        "start": "2026-12-01T12:00:00-08:00",
         "end": "2026-12-01T18:00:00-08:00",
         "isDaytime": true,
         "temp": 51,
         "unit": "F",
-        "short": "Chance Rain Showers"
+        "short": "Partly Sunny"
       },
       {
-        "name": "Tuesday Night",
+        "name": "Tonight",
         "start": "2026-12-01T18:00:00-08:00",
         "end": "2026-12-02T06:00:00-08:00",
         "isDaytime": false,
         "temp": 39,
         "unit": "F",
-        "short": "Patchy Fog"
+        "short": "Partly Cloudy then Patchy Fog"
+      },
+      {
+        "name": "Wednesday",
+        "start": "2026-12-02T06:00:00-08:00",
+        "end": "2026-12-02T18:00:00-08:00",
+        "isDaytime": true,
+        "temp": 46,
+        "unit": "F",
+        "short": "Patchy Fog then Mostly Cloudy"
+      },
+      {
+        "name": "Wednesday Night",
+        "start": "2026-12-02T18:00:00-08:00",
+        "end": "2026-12-03T06:00:00-08:00",
+        "isDaytime": false,
+        "temp": 40,
+        "unit": "F",
+        "short": "Light Rain"
       }
     ],
     "source": "https://forecast.weather.gov/MapClick.php?lat=45.5152&lon=-122.6784"
