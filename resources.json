@@ -2274,30 +2274,6 @@
       "highlight": "Walk-ins welcome. Pay what you can.",
       "stops": [
         {
-          "date": "2026-11-30",
-          "time": "11:00-14:00",
-          "place": "SnowCap Family Services",
-          "addr": "17805 SE Stark St, Portland, OR 97233"
-        },
-        {
-          "date": "2026-12-01",
-          "time": "11:00-14:00",
-          "place": "Bybee Lakes Hope Center",
-          "addr": "14355 N Bybee Lake Ct, Portland, OR 97203"
-        },
-        {
-          "date": "2026-12-01",
-          "time": "15:30-18:30",
-          "place": "Cathedral Village",
-          "addr": "6520 N Salem Ave, Portland, OR 97203"
-        },
-        {
-          "date": "2026-12-02",
-          "time": "13:30-16:30",
-          "place": "Vera South Waterfront (dental cleanings too)",
-          "addr": "2045 S River Pkwy, Portland, OR 97201"
-        },
-        {
           "date": "2026-12-03",
           "time": "09:00-16:00",
           "place": "Rose Haven",
