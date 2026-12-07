@@ -6,16 +6,16 @@
     "source": "https://www.multco.us/care-when-its-cold"
   },
   "forecast": {
-    "updated": "2026-12-07T01:41:31+00:00",
+    "updated": "2026-12-07T12:41:14+00:00",
     "periods": [
       {
-        "name": "Tonight",
-        "start": "2026-12-06T18:00:00-08:00",
+        "name": "Overnight",
+        "start": "2026-12-07T05:00:00-08:00",
         "end": "2026-12-07T06:00:00-08:00",
         "isDaytime": false,
         "temp": 38,
         "unit": "F",
-        "short": "Mostly Cloudy then Patchy Fog"
+        "short": "Mostly Cloudy"
       },
       {
         "name": "Monday",
@@ -24,16 +24,16 @@
         "isDaytime": true,
         "temp": 48,
         "unit": "F",
-        "short": "Patchy Fog then Mostly Cloudy"
+        "short": "Mostly Cloudy"
       },
       {
         "name": "Monday Night",
         "start": "2026-12-07T18:00:00-08:00",
         "end": "2026-12-08T06:00:00-08:00",
         "isDaytime": false,
-        "temp": 41,
+        "temp": 43,
         "unit": "F",
-        "short": "Mostly Cloudy then Light Rain"
+        "short": "Mostly Cloudy then Chance Light Rain"
       },
       {
         "name": "Tuesday",
@@ -42,7 +42,7 @@
         "isDaytime": true,
         "temp": 52,
         "unit": "F",
-        "short": "Light Rain"
+        "short": "Light Rain Likely"
       }
     ],
     "source": "https://forecast.weather.gov/MapClick.php?lat=45.5152&lon=-122.6784"
