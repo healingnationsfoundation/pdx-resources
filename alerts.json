@@ -6,43 +6,43 @@
     "source": "https://www.multco.us/care-when-its-cold"
   },
   "forecast": {
-    "updated": "2026-12-09T00:41:06+00:00",
+    "updated": "2026-12-09T13:41:25+00:00",
     "periods": [
       {
-        "name": "This Afternoon",
-        "start": "2026-12-08T17:00:00-08:00",
-        "end": "2026-12-08T18:00:00-08:00",
-        "isDaytime": true,
-        "temp": 53,
-        "unit": "F",
-        "short": "Slight Chance Light Rain"
-      },
-      {
-        "name": "Tonight",
-        "start": "2026-12-08T18:00:00-08:00",
-        "end": "2026-12-09T06:00:00-08:00",
-        "isDaytime": false,
-        "temp": 48,
-        "unit": "F",
-        "short": "Slight Chance Light Rain then Cloudy"
-      },
-      {
-        "name": "Wednesday",
+        "name": "Today",
         "start": "2026-12-09T06:00:00-08:00",
         "end": "2026-12-09T18:00:00-08:00",
         "isDaytime": true,
-        "temp": 55,
+        "temp": 56,
         "unit": "F",
-        "short": "Light Rain Likely"
+        "short": "Light Rain"
       },
       {
-        "name": "Wednesday Night",
+        "name": "Tonight",
         "start": "2026-12-09T18:00:00-08:00",
         "end": "2026-12-10T06:00:00-08:00",
         "isDaytime": false,
         "temp": 51,
         "unit": "F",
-        "short": "Slight Chance Light Rain"
+        "short": "Cloudy then Slight Chance Light Rain"
+      },
+      {
+        "name": "Thursday",
+        "start": "2026-12-10T06:00:00-08:00",
+        "end": "2026-12-10T18:00:00-08:00",
+        "isDaytime": true,
+        "temp": 55,
+        "unit": "F",
+        "short": "Rain"
+      },
+      {
+        "name": "Thursday Night",
+        "start": "2026-12-10T18:00:00-08:00",
+        "end": "2026-12-11T06:00:00-08:00",
+        "isDaytime": false,
+        "temp": 41,
+        "unit": "F",
+        "short": "Light Rain"
       }
     ],
     "source": "https://forecast.weather.gov/MapClick.php?lat=45.5152&lon=-122.6784"
