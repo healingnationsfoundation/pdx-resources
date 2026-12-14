@@ -2274,18 +2274,6 @@
       "highlight": "Walk-ins welcome. Pay what you can.",
       "stops": [
         {
-          "date": "2026-12-09",
-          "time": "09:00-12:00",
-          "place": "Behavioral Health Resource Center (dental cleanings too)",
-          "addr": "333 SW Park Ave, Portland, OR 97205"
-        },
-        {
-          "date": "2026-12-10",
-          "time": "13:30-15:30",
-          "place": "Rosewood Initiative",
-          "addr": "14127 SE Stark St, Portland, OR 97233"
-        },
-        {
           "date": "2026-12-14",
           "time": "11:00-14:00",
           "place": "PDX Saints Love",
@@ -2422,6 +2410,12 @@
           "time": "13:30-16:30",
           "place": "TPI Mt. Scott",
           "addr": "7916 SE Foster Rd, Portland, OR 97206"
+        },
+        {
+          "date": "2027-01-21",
+          "time": "09:00-16:00",
+          "place": "Rose Haven",
+          "addr": "1740 NW Glisan St, Portland, OR 97209"
         }
       ],
       "hoursText": "Stops change by date. The next stops are below; this list updates every week from the county calendar.",
