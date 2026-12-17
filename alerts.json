@@ -1,21 +1,21 @@
 {
   "severeWeather": {
     "status": "closed",
-    "countyUpdated": "Wednesday, Nov. 4, 2026",
-    "checked": "2026-11-22T19:36:47.710Z",
+    "countyUpdated": null,
+    "checked": "2026-12-17T00:13:07.603Z",
     "source": "https://www.multco.us/care-when-its-cold"
   },
   "forecast": {
-    "updated": "2026-12-16T16:41:02+00:00",
+    "updated": "2026-12-16T21:41:04+00:00",
     "periods": [
       {
-        "name": "Today",
-        "start": "2026-12-16T09:00:00-08:00",
+        "name": "This Afternoon",
+        "start": "2026-12-16T14:00:00-08:00",
         "end": "2026-12-16T18:00:00-08:00",
         "isDaytime": true,
         "temp": 46,
         "unit": "F",
-        "short": "Light Rain"
+        "short": "Chance Light Rain"
       },
       {
         "name": "Tonight",
@@ -33,7 +33,7 @@
         "isDaytime": true,
         "temp": 51,
         "unit": "F",
-        "short": "Mostly Cloudy then Chance Light Rain"
+        "short": "Mostly Cloudy then Slight Chance Light Rain"
       },
       {
         "name": "Thursday Night",
