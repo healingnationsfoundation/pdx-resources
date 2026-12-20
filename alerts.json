@@ -1,48 +1,48 @@
 {
   "severeWeather": {
     "status": "closed",
-    "countyUpdated": "Wednesday, Dec. 16, 2026",
-    "checked": "2026-12-17T22:51:09.650Z",
+    "countyUpdated": "Sunday, Dec. 20, 2026",
+    "checked": "2026-12-20T18:30:10.085Z",
     "source": "https://www.multco.us/care-when-its-cold"
   },
   "forecast": {
-    "updated": "2026-12-20T12:41:01+00:00",
+    "updated": "2026-12-20T17:40:57+00:00",
     "periods": [
       {
-        "name": "Overnight",
-        "start": "2026-12-20T04:00:00-08:00",
-        "end": "2026-12-20T06:00:00-08:00",
-        "isDaytime": false,
-        "temp": 38,
-        "unit": "F",
-        "short": "Rain"
-      },
-      {
-        "name": "Sunday",
-        "start": "2026-12-20T06:00:00-08:00",
+        "name": "Today",
+        "start": "2026-12-20T10:00:00-08:00",
         "end": "2026-12-20T18:00:00-08:00",
         "isDaytime": true,
         "temp": 42,
         "unit": "F",
-        "short": "Rain And Snow"
+        "short": "Rain"
       },
       {
-        "name": "Sunday Night",
+        "name": "Tonight",
         "start": "2026-12-20T18:00:00-08:00",
         "end": "2026-12-21T06:00:00-08:00",
         "isDaytime": false,
-        "temp": 35,
+        "temp": 36,
         "unit": "F",
-        "short": "Rain And Snow"
+        "short": "Rain And Snow then Chance Rain And Snow"
       },
       {
         "name": "Monday",
         "start": "2026-12-21T06:00:00-08:00",
         "end": "2026-12-21T18:00:00-08:00",
         "isDaytime": true,
-        "temp": 41,
+        "temp": 42,
         "unit": "F",
         "short": "Rain And Snow"
+      },
+      {
+        "name": "Monday Night",
+        "start": "2026-12-21T18:00:00-08:00",
+        "end": "2026-12-22T06:00:00-08:00",
+        "isDaytime": false,
+        "temp": 35,
+        "unit": "F",
+        "short": "Rain And Snow Likely"
       }
     ],
     "source": "https://forecast.weather.gov/MapClick.php?lat=45.5152&lon=-122.6784"
