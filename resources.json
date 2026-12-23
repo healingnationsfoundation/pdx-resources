@@ -2274,18 +2274,6 @@
       "highlight": "Walk-ins welcome. Pay what you can.",
       "stops": [
         {
-          "date": "2026-12-22",
-          "time": "11:00-14:00",
-          "place": "Beacon - Impact NW",
-          "addr": "7600 NE Glisan St, Portland, OR 97213"
-        },
-        {
-          "date": "2026-12-22",
-          "time": "15:30-18:30",
-          "place": "El Programa Hispano Catolico",
-          "addr": "333 SE 223rd Ave #100, Gresham, OR 97030"
-        },
-        {
           "date": "2026-12-23",
           "time": "09:00-12:00",
           "place": "Behavioral Health Resource Center (dental cleanings too)",
